@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يارا ❤️ حكايتنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff6ef; --peach:#ffd9cc; --rose:#f08aa5; --deep:#c2456b;
+  --plum:#5a2a43; --lav:#e7dcff; --gold:#d9a441;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif; color:var(--plum);
+  background:linear-gradient(180deg,#fff6ef 0%,#ffe6ea 35%,#efe4ff 70%,#ffe9dc 100%);
+  background-attachment:fixed; overflow-x:hidden; line-height:1.9;
+}
+.title-font{font-family:'Aref Ruqaa',serif}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1}
+section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center}
+.reveal{opacity:0;transform:translateY(40px);transition:all 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+
+/* hero */
+.hero h3{font-weight:400;letter-spacing:.2em;color:var(--deep);font-size:1rem;margin-bottom:6px}
+.hero h1{font-size:clamp(5rem,26vw,11rem);line-height:1.1;color:var(--deep);
+  text-shadow:0 8px 30px rgba(240,138,165,.45)}
+.hero p{max-width:420px;font-size:1.15rem;margin:14px auto 28px;color:#7a4560}
+.scroll-hint{margin-top:30px;font-size:.85rem;color:var(--deep);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.line-heart{width:90px;height:90px;margin:0 auto;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+
+h2.sec{font-size:clamp(2rem,7vw,3rem);color:var(--deep);margin-bottom:26px}
+
+/* timeline */
+.timeline{position:relative;max-width:520px;width:100%;margin:0 auto}
+.timeline::before{content:"";position:absolute;right:18px;top:0;bottom:0;width:2px;background:linear-gradient(var(--rose),var(--lav))}
+.tl-item{position:relative;padding:0 52px 34px 0;text-align:right}
+.tl-item::before{content:"♥";position:absolute;right:6px;top:2px;color:var(--rose);font-size:1.4rem;background:var(--cream);border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:.9rem}
+.tl-item b{display:block;color:var(--deep);font-size:1.1rem}
+.tl-item span{color:#7a4560}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:620px;width:100%}
+.flip{perspective:900px;height:170px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;padding:16px;font-size:1rem;box-shadow:0 12px 30px rgba(194,69,107,.15)}
+.front{background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;font-size:2.2rem}
+.back{background:#fff;transform:rotateY(180deg);border:1.5px solid var(--peach);color:var(--plum)}
+
+/* counter */
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;width:100%}
+.counter div{background:rgba(255,255,255,.7);border:1px solid var(--peach);border-radius:18px;padding:14px 4px;backdrop-filter:blur(6px)}
+.counter b{display:block;font-size:1.7rem;color:var(--deep);font-variant-numeric:tabular-nums}
+.counter small{color:#8a5a72}
+
+/* envelope */
+.envelope{width:min(320px,86vw);height:210px;position:relative;margin:10px auto;cursor:pointer;transition:transform .3s}
+.envelope:hover{transform:scale(1.03)}
+.env-body{position:absolute;inset:0;background:linear-gradient(160deg,#ffc2d1,#f08aa5);border-radius:14px;box-shadow:0 18px 40px rgba(194,69,107,.3)}
+.env-flap{position:absolute;top:0;right:0;left:0;height:110px;background:linear-gradient(#f7a3b8,#ec7f9d);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.env-letter{position:absolute;right:14px;left:14px;top:14px;bottom:14px;background:#fffdf9;border-radius:8px;transition:transform .8s .3s;z-index:2;display:flex;align-items:center;justify-content:center;color:var(--deep);font-size:1.1rem}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .env-letter{transform:translateY(-120px)}
+.letter{max-width:520px;margin-top:150px;background:#fffdf9;border-radius:22px;padding:28px 26px;text-align:right;box-shadow:0 18px 50px rgba(194,69,107,.18);display:none;border:1px solid var(--peach)}
+.letter.show{display:block;animation:rise .9s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.letter h4{font-size:1.6rem;color:var(--deep);margin-bottom:10px}
+.letter p{margin-bottom:12px;font-size:1.05rem;white-space:pre-line}
+
+/* question */
+.q-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;min-height:80px;margin-top:20px;position:relative;width:100%}
+.btn{border:0;cursor:pointer;font-family:inherit;font-size:1.15rem;padding:14px 34px;border-radius:999px;transition:.25s}
+.yes{background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;box-shadow:0 10px 26px rgba(194,69,107,.4)}
+.yes:hover{transform:scale(1.08)}
+.no{background:#fff;color:var(--deep);border:1.5px solid var(--rose)}
+.no.run{position:fixed;z-index:20}
+.final{display:none;font-size:1.3rem;color:var(--deep)}
+.final.show{display:block;animation:rise 1s}
+.final .big{font-size:3.4rem;display:block}
+
+.music{position:fixed;top:14px;left:14px;z-index:30;background:rgba(255,255,255,.85);border:1px solid var(--peach);border-radius:999px;padding:8px 16px;font-family:inherit;color:var(--deep);cursor:pointer;font-size:.85rem}
+footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;color:#8a5a72;font-size:.9rem}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+<button class="music" id="music">🎵 شغّلي الموسيقى</button>
+
+<section class="hero">
+  <h3 class="reveal">إلى أحلى ما في أيامي</h3>
+  <h1 class="title-font reveal">يارا</h1>
+  <svg class="line-heart reveal" viewBox="0 0 24 24"><path fill="#f08aa5" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.7 1.2 5.6 3.3 1.9-2.1 3.5-3.3 5.6-3.3 3.7 0 5.5 3.9 4 7.3C19.500 16.400 12 21 12 21z"/></svg>
+  <p class="reveal">عملتلك الحتة دي من قلبي، اسحبي لتحت واكتشفيها واحدة واحدة.</p>
+  <div class="scroll-hint">↓ كملي ↓</div>
+</section>
+
+<section>
+  <h2 class="sec title-font reveal">حكايتنا</h2>
+  <div class="timeline">
+    <div class="tl-item reveal"><b>أول مرة شفتك</b><span>ساعتها قلبي قالي: دي هي.</span></div>
+    <div class="tl-item reveal"><b>أول كلام بينا</b><span>اتكلمنا شوية وحسيت إني أعرفك من زمان.</span></div>
+    <div class="tl-item reveal"><b>اليوم اللي عرفت فيه</b><span>إنك مش مجرد حد حلو.. إنتِ أمان.</span></div>
+    <div class="tl-item reveal"><b>ودلوقتي</b><span>كل يوم معاكي هو أحلى يوم.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec title-font reveal">اقلبي الكروت</h2>
+  <div class="cards reveal" id="cards"></div>
+</section>
+
+<section>
+  <h2 class="sec title-font reveal">بقالنا قد إيه؟</h2>
+  <div class="counter reveal">
+    <div><b id="d">0</b><small>يوم</small></div>
+    <div><b id="h">0</b><small>ساعة</small></div>
+    <div><b id="m">0</b><small>دقيقة</small></div>
+    <div><b id="s">0</b><small>ثانية</small></div>
+  </div>
+  <p class="reveal" style="margin-top:18px;color:#7a4560">وكل ثانية فيهم اخترتك فيها من جديد.</p>
+</section>
+
+<section>
+  <h2 class="sec title-font reveal">جوابي ليكي</h2>
+  <div class="envelope reveal" id="env">
+    <div class="env-body"></div>
+    <div class="env-letter">اضغطي 💌</div>
+    <div class="env-flap"></div>
+  </div>
+  <div class="letter" id="letter">
+    <h4 class="title-font">يا يارا..</h4>
+    <p>مش عارف أبدأ منين، بس عارف إني ممتن إنك في حياتي.</p>
+    <p>ضحكتك بتخلي أي يوم تقيل يعدي، ووجودك جنبي بيفكرني إن الدنيا لسه حلوة.</p>
+    <p>عايزك تعرفي إني بحبك بجد، وإني هفضل جنبك في الحلو والصعب.</p>
+    <p style="color:var(--deep)">— بتاعك ❤️</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec title-font reveal" id="qtitle">عندي سؤال أخير..</h2>
+  <p class="reveal" style="font-size:1.4rem">هتفضلي معايا طول العمر يا يارا؟ 🥺</p>
+  <div class="q-btns reveal" id="qbtns">
+    <button class="btn yes" id="yes">أكيد ❤️</button>
+    <button class="btn no" id="no">لأ</button>
+  </div>
+  <div class="final" id="final"><span class="big">🥰</span>عارف إنك هتقولي كده!<br>بحبك يا يارا، وعد إني أسعدك طول عمري.</div>
+</section>
+
+<footer>اتعمل بكل حب لـ يارا ❤️</footer>
+
+<script>
+// ===== عدّل هنا =====
+const START_DATE = new Date('2025-01-01T00:00:00'); // تاريخ بداية قصتكم
+const CARDS = [
+  ['ضحكتك','بتنوّر أي مكان أكون فيه.'],
+  ['طيبتك','أنقى حاجة قابلتها في حياتي.'],
+  ['عيونك','فيها كل الأمان اللي دورت عليه.'],
+  ['صوتك','أحلى رسالة صوتية في الدنيا.'],
+  ['وجودك','بيخلي كل حاجة أحسن.'],
+  ['إنتِ','يعني البيت اللي قلبي بيرجعله.']
+];
+// ====================
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), {threshold:.2});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// flip cards
+const cardsEl = document.getElementById('cards');
+CARDS.forEach(([t, b]) => {
+  const f = document.createElement('div');
+  f.className = 'flip';
+  f.innerHTML = `<div class="flip-in"><div class="face front">♥</div><div class="face back"><div><b style="color:var(--deep);font-size:1.15rem">${t}</b><br>${b}</div></div></div>`;
+  f.onclick = () => f.classList.toggle('on');
+  cardsEl.appendChild(f);
+});
+
+// counter
+function tick(){
+  const diff = Math.max(0, new Date() - START_DATE);
+  d.textContent = Math.floor(diff/864e5);
+  h.textContent = Math.floor(diff/36e5%24);
+  m.textContent = Math.floor(diff/6e4%60);
+  s.textContent = Math.floor(diff/1e3%60);
+}
+setInterval(tick,1000); tick();
+
+// envelope
+const env = document.getElementById('env'), letter = document.getElementById('letter');
+env.onclick = () => { env.classList.add('open'); setTimeout(()=>letter.classList.add('show'),700); chime(); };
+
+// the "no" button runs away
+const no = document.getElementById('no'), yes = document.getElementById('yes');
+function dodge(e){
+  e && e.preventDefault();
+  no.classList.add('run');
+  const w = innerWidth - no.offsetWidth - 20, hh = innerHeight - no.offsetHeight - 20;
+  no.style.left = Math.max(10, Math.random()*w) + 'px';
+  no.style.top = Math.max(10, Math.random()*hh) + 'px';
+}
+no.addEventListener('mouseenter', dodge);
+no.addEventListener('touchstart', dodge, {passive:false});
+no.addEventListener('click', dodge);
+
+yes.onclick = () => {
+  document.getElementById('qbtns').style.display = 'none';
+  no.style.display = 'none';
+  document.getElementById('final').classList.add('show');
+  chime(); burst();
+};
+
+// petals + burst (canvas)
+const cv = document.getElementById('petals'), cx = cv.getContext('2d');
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener('resize', size); size();
+const glyphs = ['🌸','💗','🌷','✨','💕'];
+const ps = Array.from({length:26}, () => mk(true));
+function mk(init){
+  return {x:Math.random()*innerWidth, y:init?Math.random()*innerHeight:-30,
+    r:12+Math.random()*16, v:.5+Math.random()*1.2, w:Math.random()*Math.PI*2,
+    g:glyphs[Math.floor(Math.random()*glyphs.length)], vx:0, life:1};
+}
+let bursts = [];
+function burst(){
+  for(let i=0;i<70;i++) bursts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.9)*12,r:14+Math.random()*14,g:'💖',a:1});
+}
+function frame(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  ps.forEach((p,i) => {
+    p.y += p.v; p.w += .02; p.x += Math.sin(p.w)*.8;
+    if(p.y > innerHeight+30) ps[i] = mk(false);
+    cx.globalAlpha = .55; cx.font = p.r+'px serif'; cx.fillText(p.g,p.x,p.y);
+  });
+  bursts = bursts.filter(b => b.a > .02);
+  bursts.forEach(b => { b.x+=b.vx; b.y+=b.vy; b.vy+=.25; b.a-=.012; cx.globalAlpha=Math.max(b.a,0); cx.font=b.r+'px serif'; cx.fillText(b.g,b.x,b.y); });
+  requestAnimationFrame(frame);
+}
+frame();
+
+// soft synth music
+let ac = null, playing = false, loop = null;
+const scale = [392,440,523.25,587.33,659.25,783.99];
+function ctxA(){ if(!ac) ac = new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); return ac; }
+function tone(f,dur=2.6,vol=.05,type='sine'){
+  const a = ctxA(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.3); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur);
+}
+function chime(){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>tone(f,1.2,.07,'triangle'),i*90)); }
+document.getElementById('music').onclick = e => {
+  playing = !playing;
+  e.target.textContent = playing ? '🔊 الموسيقى شغالة' : '🎵 شغّلي الموسيقى';
+  clearInterval(loop);
+  if(playing){ ctxA(); loop = setInterval(()=>tone(scale[Math.floor(Math.random()*scale.length)]),1100); }
+};
+</script>
+</body>
+</html>
