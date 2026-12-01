@@ -28,8 +28,12 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
 /* hero */
 .hero h3{font-weight:400;letter-spacing:.2em;color:var(--deep);font-size:1rem;margin-bottom:6px}
 .hero h1{font-size:clamp(5rem,26vw,11rem);line-height:1.1;color:var(--deep);
-  text-shadow:0 8px 30px rgba(240,138,165,.45)}
+  text-shadow:none}
 .hero p{max-width:420px;font-size:1.15rem;margin:14px auto 28px;color:#7a4560}
+.hero h1{background:linear-gradient(100deg,#c2456b 20%,#f08aa5 45%,#d9a441 55%,#c2456b 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 8px 24px rgba(240,138,165,.5))}
+@keyframes shine{to{background-position:-250% 0}}
+.spark{position:fixed;pointer-events:none;z-index:40;font-size:14px;animation:spark .9s forwards}
+@keyframes spark{to{opacity:0;transform:translateY(-34px) scale(.4)}}
 .scroll-hint{margin-top:30px;font-size:.85rem;color:var(--deep);animation:bob 2s infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 .line-heart{width:90px;height:90px;margin:0 auto;animation:beat 1.4s infinite}
@@ -94,20 +98,20 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
 <button class="music" id="music">🎵 شغّلي الموسيقى</button>
 
 <section class="hero">
-  <h3 class="reveal">إلى أحلى ما في أيامي</h3>
+  <h3 class="reveal">إلى أحلى صدفة حصلتلي</h3>
   <h1 class="title-font reveal">يارا</h1>
   <svg class="line-heart reveal" viewBox="0 0 24 24"><path fill="#f08aa5" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.7 1.2 5.6 3.3 1.9-2.1 3.5-3.3 5.6-3.3 3.7 0 5.5 3.9 4 7.3C19.500 16.400 12 21 12 21z"/></svg>
-  <p class="reveal">عملتلك الحتة دي من قلبي، اسحبي لتحت واكتشفيها واحدة واحدة.</p>
+  <p class="reveal">عرفتك من يوم واحد بس.. وكان كفاية أعملك الحتة دي من قلبي. اسحبي لتحت واكتشفيها واحدة واحدة.</p>
   <div class="scroll-hint">↓ كملي ↓</div>
 </section>
 
 <section>
   <h2 class="sec title-font reveal">حكايتنا</h2>
   <div class="timeline">
-    <div class="tl-item reveal"><b>أول مرة شفتك</b><span>ساعتها قلبي قالي: دي هي.</span></div>
-    <div class="tl-item reveal"><b>أول كلام بينا</b><span>اتكلمنا شوية وحسيت إني أعرفك من زمان.</span></div>
-    <div class="tl-item reveal"><b>اليوم اللي عرفت فيه</b><span>إنك مش مجرد حد حلو.. إنتِ أمان.</span></div>
-    <div class="tl-item reveal"><b>ودلوقتي</b><span>كل يوم معاكي هو أحلى يوم.</span></div>
+    <div class="tl-item reveal"><b>1 ديسمبر، الساعة 11</b><span>اللحظة اللي عرفتك فيها.. ومن ساعتها وأنا مش زي الأول.</span></div>
+    <div class="tl-item reveal"><b>أول كلمتين بينا</b><span>حسيت براحة غريبة، كأني أعرفك من زمان.</span></div>
+    <div class="tl-item reveal"><b>بعدها بساعات</b><span>لقيت نفسي بفكر فيكي من غير ما أحاول.</span></div>
+    <div class="tl-item reveal"><b>ودلوقتي</b><span>نفسي الحكاية دي تكمل، وتبقى أحلى حكاية في أيامي.</span></div>
   </div>
 </section>
 
@@ -124,7 +128,7 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
     <div><b id="m">0</b><small>دقيقة</small></div>
     <div><b id="s">0</b><small>ثانية</small></div>
   </div>
-  <p class="reveal" style="margin-top:18px;color:#7a4560">وكل ثانية فيهم اخترتك فيها من جديد.</p>
+  <p class="reveal" style="margin-top:18px;color:#7a4560">من اللحظة اللي عرفتك فيها، وكل ثانية فيهم بفكر فيكي فيها.</p>
 </section>
 
 <section>
@@ -136,35 +140,32 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
   </div>
   <div class="letter" id="letter">
     <h4 class="title-font">يا يارا..</h4>
-    <p>مش عارف أبدأ منين، بس عارف إني ممتن إنك في حياتي.</p>
-    <p>ضحكتك بتخلي أي يوم تقيل يعدي، ووجودك جنبي بيفكرني إن الدنيا لسه حلوة.</p>
-    <p>عايزك تعرفي إني بحبك بجد، وإني هفضل جنبك في الحلو والصعب.</p>
-    <p style="color:var(--deep)">— بتاعك ❤️</p>
+    <p id="letterText"></p>
   </div>
 </section>
 
 <section>
   <h2 class="sec title-font reveal" id="qtitle">عندي سؤال أخير..</h2>
-  <p class="reveal" style="font-size:1.4rem">هتفضلي معايا طول العمر يا يارا؟ 🥺</p>
+  <p class="reveal" style="font-size:1.4rem">تسمحيلي أكمل أتعرف عليكي،<br>وأكون جزء من أيامك يا يارا؟ 🥺</p>
   <div class="q-btns reveal" id="qbtns">
     <button class="btn yes" id="yes">أكيد ❤️</button>
     <button class="btn no" id="no">لأ</button>
   </div>
-  <div class="final" id="final"><span class="big">🥰</span>عارف إنك هتقولي كده!<br>بحبك يا يارا، وعد إني أسعدك طول عمري.</div>
+  <div class="final" id="final"><span class="big">🥰</span>كنت متأكد إن قلبك كبير زيك!<br>وعد مني أكون دايمًا عند حسن ظنك،<br>وأخلّي كل يوم معايا يستاهل.</div>
 </section>
 
-<footer>اتعمل بكل حب لـ يارا ❤️</footer>
+<footer>اتعمل من القلب علشان يارا ❤️</footer>
 
 <script>
 // ===== عدّل هنا =====
 const START_DATE = new Date('2026-12-01T23:00:00+02:00'); // 1 ديسمبر الساعة 11 مساءً بتوقيت القاهرة
 const CARDS = [
-  ['ضحكتك','بتنوّر أي مكان أكون فيه.'],
-  ['طيبتك','أنقى حاجة قابلتها في حياتي.'],
-  ['عيونك','فيها كل الأمان اللي دورت عليه.'],
-  ['صوتك','أحلى رسالة صوتية في الدنيا.'],
-  ['وجودك','بيخلي كل حاجة أحسن.'],
-  ['إنتِ','يعني البيت اللي قلبي بيرجعله.']
+  ['هدوءك','بيريّح قلبي من أول كلمة.'],
+  ['كلامك','بيخلّي ساعات اليوم تعدّي أحلى.'],
+  ['روحك','فيها حاجة تخلي أي حد يتعلق بيكي.'],
+  ['اسمك','بقى أحلى كلمة بكتبها وبقولها.'],
+  ['وجودك','بيخلي أي يوم تقيل أخف.'],
+  ['إنتِ','يعني الصدفة اللي نفسي تفضل في حياتي.']
 ];
 // ====================
 
@@ -194,12 +195,34 @@ setInterval(tick,1000); tick();
 
 // envelope
 const env = document.getElementById('env'), letter = document.getElementById('letter');
-env.onclick = () => { env.classList.add('open'); setTimeout(()=>letter.classList.add('show'),700); chime(); };
+const LETTER = `مش هكدب عليكي، أنا عرفتك من يوم واحد بس.. بس في الساعات القليلة دي حصلتلي حاجة غريبة؛ لقيت نفسي بفكر فيكي من غير ما أحاول.
+
+فيكي هدوء وحاجة حلوة بتريّح الواحد من أول كلمة، كأنه يعرفك من زمان.
+
+مش عايز أستعجل ولا أخوّفك، كل اللي عايزه إني أكمل أتعرف عليكي، وأسمع ضحكتك، وأكون سبب إن يومك يبقى أخف وأحلى.
+
+ولو سمحتيلي، هحاول كل يوم أكون الشخص اللي يستاهل يكون جنبك.
+
+— اللي قلبه اتعلق بيكي ❤️`;
+let typed = false;
+env.onclick = () => {
+  env.classList.add('open'); chime();
+  setTimeout(()=>letter.classList.add('show'),700);
+  if(typed) return; typed = true;
+  const el = document.getElementById('letterText'); let i = 0;
+  setTimeout(function type(){
+    el.textContent = LETTER.slice(0, ++i);
+    if(i < LETTER.length) setTimeout(type, 38);
+  }, 1100);
+};
 
 // the "no" button runs away
 const no = document.getElementById('no'), yes = document.getElementById('yes');
+const NO_TEXT = ['لأ؟ 🥺','متأكدة؟','فكري تاني 💗','والنبي؟','ده زرار غلط 😅','قلبي هيزعل..'];
+let noCount = 0;
 function dodge(e){
   e && e.preventDefault();
+  no.textContent = NO_TEXT[noCount++ % NO_TEXT.length];
   no.classList.add('run');
   const w = innerWidth - no.offsetWidth - 20, hh = innerHeight - no.offsetHeight - 20;
   no.style.left = Math.max(10, Math.random()*w) + 'px';
@@ -243,6 +266,16 @@ function frame(){
   requestAnimationFrame(frame);
 }
 frame();
+
+// sparkle trail
+let lastSpark = 0;
+addEventListener('pointermove', e => {
+  const now = performance.now(); if(now - lastSpark < 70) return; lastSpark = now;
+  const sp = document.createElement('span'); sp.className = 'spark';
+  sp.textContent = ['💗','✨','🌸'][Math.floor(Math.random()*3)];
+  sp.style.left = e.clientX + 'px'; sp.style.top = e.clientY + 'px';
+  document.body.appendChild(sp); setTimeout(()=>sp.remove(), 900);
+});
 
 // soft synth music
 let ac = null, playing = false, loop = null;
