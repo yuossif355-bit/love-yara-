@@ -78,6 +78,17 @@ h2.sec{font-size:clamp(2rem,7vw,3rem);color:var(--deep);margin-bottom:26px}
 .letter h4{font-size:1.6rem;color:var(--deep);margin-bottom:10px}
 .letter p{margin-bottom:12px;font-size:1.05rem;white-space:pre-line}
 
+/* special day */
+.date-chip{display:inline-block;background:rgba(255,255,255,.75);border:1px solid var(--peach);color:var(--deep);border-radius:999px;padding:4px 16px;font-size:.95rem;margin-bottom:14px}
+.gift{font-size:5.5rem;line-height:1;cursor:pointer;animation:beat 1.6s infinite;filter:drop-shadow(0 10px 18px rgba(194,69,107,.35));user-select:none;background:none;border:0}
+.gift:focus-visible{outline:3px solid var(--rose);outline-offset:8px;border-radius:20px}
+.gift-hint{margin-top:10px;color:#7a4560;font-size:.95rem}
+.happy{max-width:520px;margin-top:26px;background:#fffdf9;border-radius:22px;padding:28px 26px;text-align:right;box-shadow:0 18px 50px rgba(194,69,107,.18);display:none;border:1px solid var(--peach)}
+.happy.show{display:block;animation:rise .9s}
+.happy h4{font-size:1.7rem;color:var(--deep);margin-bottom:10px}
+.happy p{margin-bottom:12px;font-size:1.08rem;white-space:pre-line}
+.happy .sign{color:var(--deep);margin-top:6px;margin-bottom:0}
+
 /* question */
 .q-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;min-height:80px;margin-top:20px;position:relative;width:100%}
 .btn{border:0;cursor:pointer;font-family:inherit;font-size:1.15rem;padding:14px 34px;border-radius:999px;transition:.25s}
@@ -103,6 +114,18 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
   <svg class="line-heart reveal" viewBox="0 0 24 24"><path fill="#f08aa5" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.7 1.2 5.6 3.3 1.9-2.1 3.5-3.3 5.6-3.3 3.7 0 5.5 3.9 4 7.3C19.500 16.400 12 21 12 21z"/></svg>
   <p class="reveal">عملتلك الحتة دي من قلبي. اسحبي لتحت واكتشفيها واحدة واحدة.</p>
   <div class="scroll-hint">↓ كملي ↓</div>
+</section>
+
+<section id="special">
+  <span class="date-chip reveal" id="specialDate"></span>
+  <h2 class="sec title-font reveal" id="specialTitle">النهارده يوم مميز 🎉</h2>
+  <button class="gift reveal" id="gift" type="button" aria-label="افتحي الهدية">🎁</button>
+  <p class="gift-hint reveal" id="giftHint">اضغطي على الهدية يا يارا</p>
+  <div class="happy" id="happy" aria-live="polite">
+    <h4 class="title-font">يا يارا..</h4>
+    <p id="happyText"></p>
+    <p class="sign">— حبيبك ❤️</p>
+  </div>
 </section>
 
 <section>
@@ -214,6 +237,31 @@ env.onclick = () => {
     el.textContent = LETTER.slice(0, ++i);
     if(i < LETTER.length) setTimeout(type, 38);
   }, 1100);
+};
+
+// special-day happy message
+const HAPPY = `النهارده يوم مميز، بس الحقيقة إن كل يوم فيه إنتي بيبقى مميز عندي.
+
+من ساعة ما عرفتك، حياتي اتلونت بحاجات حلوة مكنتش واخد بالي منها؛ ضحكتك بتظبّط يومي، وكلامك بيطمّني، ووجودك جنبي بيحسّسني إن الدنيا بخير.
+
+الحمد لله إنك حبيبتي، ووعد مني أفضل أحاول كل يوم أكون الشخص اللي يستاهلك.
+
+كل سنة وإنتي أحلى حاجة في حياتي ❤️`;
+const specialDate = document.getElementById('specialDate');
+specialDate.textContent = new Date().toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
+const gift = document.getElementById('gift'), happy = document.getElementById('happy');
+let giftOpen = false;
+gift.onclick = () => {
+  if(giftOpen) return; giftOpen = true;
+  gift.textContent = '🎉'; gift.style.animation = 'none';
+  document.getElementById('giftHint').style.display = 'none';
+  chime(); burst();
+  happy.classList.add('show');
+  const el = document.getElementById('happyText'); let i = 0;
+  (function type(){
+    el.textContent = HAPPY.slice(0, ++i);
+    if(i < HAPPY.length) setTimeout(type, 30);
+  })();
 };
 
 // the "no" button runs away
