@@ -242,11 +242,17 @@ env.onclick = () => {
 // special-day happy message
 const HAPPY = `النهارده يوم حلو، وعارفة ليه؟ علشان إنتي فيه 🥰
 
-بصراحة من ساعة ما دخلتي حياتي وأنا بضحك من غير سبب، وبفتكرك في أي حاجة حلوة بشوفها.
+بصراحة من ساعة ما دخلتي حياتي وأنا بقيت بضحك من غير سبب، وبفتكرك في أي حاجة حلوة بشوفها، حتى لو حاجة بسيطة أوي.
 
-ربنا يخليكي ليا يا قمر، ويفضل كل يوم بينا أحلى من اللي قبله.
+إنتي عارفة إيه أحلى حاجة فيكي؟ إنك بتخلي أي يوم تقيل يبقى أخف، وأي كلمة منك بتفرّحني. ضحكتك دي بقت أحلى صوت أسمعه، وبقيت بستنى رسالتك أكتر ما بستنى أي حاجة تانية.
 
-بحبك أوي يا يارا ❤️`;
+أنا مش بقول كتير، بس إنتي فعلًا حاجة كبيرة في حياتي، ووجودك جنبي بيطمّني ويخليني أحب نفسي أكتر وأحاول أبقى أحسن علشانك.
+
+ربنا يخليكي ليا يا قمر، ويحفظك ويفرّح قلبك زي ما بتفرّحي قلبي، ويجمعنا على كل خير.
+
+وعد مني أفضل جنبك في الحلو والوحش، وأضحّكك لما تزعلي، وأسمعك لما تحبي تتكلمي، وأخلّي كل يوم بينا أحلى من اللي قبله.
+
+بحبك أوي يا يارا.. وهفضل أحبك ❤️`;
 const specialDate = document.getElementById('specialDate');
 specialDate.textContent = new Date().toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
 const gift = document.getElementById('gift'), happy = document.getElementById('happy');
@@ -260,7 +266,7 @@ gift.onclick = () => {
   const el = document.getElementById('happyText'); let i = 0;
   (function type(){
     el.textContent = HAPPY.slice(0, ++i);
-    if(i < HAPPY.length) setTimeout(type, 30);
+    if(i < HAPPY.length) setTimeout(type, 18);
   })();
 };
 
