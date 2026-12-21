@@ -55,8 +55,8 @@ h2.sec{font-size:clamp(2rem,7vw,3rem);color:var(--deep);margin-bottom:26px}
 .flip-in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
 .flip.on .flip-in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;padding:16px;font-size:1rem;box-shadow:0 12px 30px rgba(179,32,47,.15)}
-.front{background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;font-size:2.2rem}
-.back{background:#fff;transform:rotateY(180deg);border:1.5px solid var(--peach);color:var(--plum)}
+.front{background:radial-gradient(circle at 30% 25%,#e8424f 0%,#c4202f 55%,#8f1522 100%);color:#fff;font-size:2.6rem;border:2px solid var(--gold);box-shadow:inset 0 0 0 4px rgba(255,255,255,.18),0 12px 30px rgba(179,32,47,.3)}
+.back{background:#fffdf9;transform:rotateY(180deg);border:2px solid var(--gold);color:var(--plum)}
 
 /* counter */
 .counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;width:100%}
@@ -191,12 +191,12 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
 // ===== عدّل هنا =====
 const START_DATE = new Date('2026-12-01T23:00:00+02:00'); // 1 ديسمبر الساعة 11 مساءً بتوقيت القاهرة
 const CARDS = [
-  ['هدوءك','بيريّح قلبي من أول كلمة.'],
-  ['كلامك','بيخلّي ساعات اليوم تعدّي أحلى.'],
-  ['روحك','فيها حاجة تخلي أي حد يتعلق بيكي.'],
-  ['اسمك','بقى أحلى كلمة بكتبها وبقولها.'],
-  ['وجودك','بيخلي أي يوم تقيل أخف.'],
-  ['إنتِ','يعني الصدفة اللي نفسي تفضل في حياتي.']
+  ['الدفا','وجودك زي دفا الشتا في ليلة كريسماس.'],
+  ['ضحكتك','أحلى من أي زينة منوّرة في الشارع.'],
+  ['أمنيتي','سنة جديدة تفضلي فيها بخير وفرحانة.'],
+  ['هديتي','إني عرفتك كان أحلى هدية في آخر السنة.'],
+  ['نجمتي','إنتي النجمة اللي منوّرة أيامي.'],
+  ['السنة الجاية','نفسي أكتب فيها معاكي أحلى حكاية.']
 ];
 // ====================
 
@@ -209,7 +209,7 @@ const cardsEl = document.getElementById('cards');
 CARDS.forEach(([t, b]) => {
   const f = document.createElement('div');
   f.className = 'flip';
-  f.innerHTML = `<div class="flip-in"><div class="face front">♥</div><div class="face back"><div><b style="color:var(--deep);font-size:1.15rem">${t}</b><br>${b}</div></div></div>`;
+  f.innerHTML = `<div class="flip-in"><div class="face front">🎁</div><div class="face back"><div><b style="color:var(--deep);font-size:1.15rem">${t}</b><br>${b}</div></div></div>`;
   f.onclick = () => f.classList.toggle('on');
   cardsEl.appendChild(f);
 });
