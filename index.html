@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#fffaf2; --peach:#f6d3cf; --rose:#e04b55; --deep:#b3202f;
-  --plum:#1f4030; --lav:#cfe6d4; --gold:#d9a441; --pine:#1f6b45;
+  --cream:#fff5f3; --peach:#f2c4c0; --rose:#d8323f; --deep:#9e1422;
+  --plum:#3b0d14; --lav:#ffd9a0; --gold:#f0c060; --pine:#1f6b45;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#7a0f1b}
 body{
-  font-family:'Tajawal',sans-serif; color:var(--plum);
-  background:linear-gradient(180deg,#fffaf2 0%,#ffe8e6 35%,#e3f2e6 70%,#fff3d9 100%);
+  font-family:'Tajawal',sans-serif; color:#fff0e6;
+  background:linear-gradient(180deg,#7a0f1b 0%,#a31b2a 35%,#6b0c17 70%,#8f1522 100%);
   background-attachment:fixed; overflow-x:hidden; line-height:1.9;
 }
 .title-font{font-family:'Aref Ruqaa',serif}
@@ -29,8 +29,8 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
 .hero h3{font-weight:400;letter-spacing:.2em;color:var(--deep);font-size:1rem;margin-bottom:6px}
 .hero h1{font-size:clamp(5rem,26vw,11rem);line-height:1.1;color:var(--deep);
   text-shadow:none}
-.hero p{max-width:420px;font-size:1.15rem;margin:14px auto 28px;color:#3f5a47}
-.hero h1{background:linear-gradient(100deg,#b3202f 20%,#e04b55 45%,#d9a441 55%,#b3202f 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 8px 24px rgba(224,75,85,.5))}
+.hero p{max-width:420px;font-size:1.15rem;margin:14px auto 28px;color:#ffe9e0}
+.hero h1{background:linear-gradient(100deg,#fff 20%,#ffe39a 45%,#f2c35a 55%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
 @keyframes shine{to{background-position:-250% 0}}
 .spark{position:fixed;pointer-events:none;z-index:40;font-size:14px;animation:spark .9s forwards}
 @keyframes spark{to{opacity:0;transform:translateY(-34px) scale(.4)}}
@@ -47,7 +47,7 @@ h2.sec{font-size:clamp(2rem,7vw,3rem);color:var(--deep);margin-bottom:26px}
 .tl-item{position:relative;padding:0 52px 34px 0;text-align:right}
 .tl-item::before{content:"♥";position:absolute;right:6px;top:2px;color:var(--rose);font-size:1.4rem;background:var(--cream);border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:.9rem}
 .tl-item b{display:block;color:var(--deep);font-size:1.1rem}
-.tl-item span{color:#3f5a47}
+.tl-item span{color:#ffe9e0}
 
 /* flip cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:620px;width:100%}
@@ -62,7 +62,7 @@ h2.sec{font-size:clamp(2rem,7vw,3rem);color:var(--deep);margin-bottom:26px}
 .counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;width:100%}
 .counter div{background:rgba(255,255,255,.7);border:1px solid var(--peach);border-radius:18px;padding:14px 4px;backdrop-filter:blur(6px)}
 .counter b{display:block;font-size:1.7rem;color:var(--deep);font-variant-numeric:tabular-nums}
-.counter small{color:#5b7463}
+.counter small{color:#7a4a50}
 
 /* envelope */
 .envelope{width:min(320px,86vw);height:210px;position:relative;margin:10px auto;cursor:pointer;transition:transform .3s}
@@ -90,7 +90,7 @@ h2.sec{font-size:clamp(2rem,7vw,3rem);color:var(--deep);margin-bottom:26px}
 .final .big{font-size:3.4rem;display:block}
 
 .music{position:fixed;top:38px;left:14px;z-index:30;background:rgba(255,255,255,.85);border:1px solid var(--peach);border-radius:999px;padding:8px 16px;font-family:inherit;color:var(--deep);cursor:pointer;font-size:.85rem}
-footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;color:#5b7463;font-size:.9rem}
+footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;color:#ffd9c8;font-size:.9rem}
 
 /* christmas & new year */
 .lights{position:fixed;top:0;left:0;right:0;height:30px;z-index:35;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden;
@@ -111,6 +111,20 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
 .xmas-card h4{font-size:1.8rem;color:var(--deep);margin-bottom:12px;text-align:center}
 .xmas-card p{margin-bottom:12px;font-size:1.08rem}
 .xmas-card .sign{color:var(--pine);margin:6px 0 0}
+
+/* deep red theme */
+.hero h3,.scroll-hint{color:#ffd98a}
+h2.sec{color:#fff0e6;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.timeline::before{background:linear-gradient(#f2c35a,rgba(255,255,255,.3))}
+.tl-item b{color:#ffd98a}
+.final{color:#fff0e6}
+.yes{background:linear-gradient(135deg,#ffd36b,#e0a53a);color:#7a0f1b;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.letter,.xmas-card,.counter div{color:var(--plum)}
+.counter div{background:rgba(255,255,255,.92)}
+.front{background:radial-gradient(circle at 30% 25%,#f0505c 0%,#d8323f 55%,#a31b2a 100%);box-shadow:inset 0 0 0 4px rgba(255,255,255,.22),0 12px 30px rgba(0,0,0,.35)}
+.face{box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.letter,.xmas-card{box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.xmas-chip{background:linear-gradient(135deg,#1f6b45,#134d31);box-shadow:0 10px 24px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -121,7 +135,7 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
 <section class="hero">
   <h3 class="reveal">إلى أحلى صدفة حصلتلي</h3>
   <h1 class="title-font reveal">يارا</h1>
-  <svg class="line-heart reveal" viewBox="0 0 24 24"><path fill="#d62f3f" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.7 1.2 5.6 3.3 1.9-2.1 3.5-3.3 5.6-3.3 3.7 0 5.5 3.9 4 7.3C19.500 16.400 12 21 12 21z"/></svg>
+  <svg class="line-heart reveal" viewBox="0 0 24 24"><path fill="#ffd36b" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.7 1.2 5.6 3.3 1.9-2.1 3.5-3.3 5.6-3.3 3.7 0 5.5 3.9 4 7.3C19.500 16.400 12 21 12 21z"/></svg>
   <span class="xmas-chip reveal">🎄 كريسماس سعيد وسنة جديدة حلوة 🎆</span>
   <p class="reveal">عملتلك الحتة دي من قلبي. اسحبي لتحت واكتشفيها واحدة واحدة.</p>
   <div class="scroll-hint">↓ كملي ↓</div>
@@ -159,7 +173,7 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
     <div><b id="m">0</b><small>دقيقة</small></div>
     <div><b id="s">0</b><small>ثانية</small></div>
   </div>
-  <p class="reveal" style="margin-top:18px;color:#3f5a47">من اللحظة اللي عرفتك فيها، وكل ثانية فيهم بفكر فيكي فيها.</p>
+  <p class="reveal" style="margin-top:18px;color:#ffe9e0">من اللحظة اللي عرفتك فيها، وكل ثانية فيهم بفكر فيكي فيها.</p>
 </section>
 
 <section>
