@@ -78,17 +78,6 @@ h2.sec{font-size:clamp(2rem,7vw,3rem);color:var(--deep);margin-bottom:26px}
 .letter h4{font-size:1.6rem;color:var(--deep);margin-bottom:10px}
 .letter p{margin-bottom:12px;font-size:1.05rem;white-space:pre-line}
 
-/* special day */
-.date-chip{display:inline-block;background:rgba(255,255,255,.75);border:1px solid var(--peach);color:var(--deep);border-radius:999px;padding:4px 16px;font-size:.95rem;margin-bottom:14px}
-.gift{font-size:5.5rem;line-height:1;cursor:pointer;animation:beat 1.6s infinite;filter:drop-shadow(0 10px 18px rgba(179,32,47,.35));user-select:none;background:none;border:0}
-.gift:focus-visible{outline:3px solid var(--rose);outline-offset:8px;border-radius:20px}
-.gift-hint{margin-top:10px;color:#3f5a47;font-size:.95rem}
-.happy{max-width:520px;margin-top:26px;background:#fffdf9;border-radius:22px;padding:28px 26px;text-align:right;box-shadow:0 18px 50px rgba(179,32,47,.18);display:none;border:1px solid var(--peach)}
-.happy.show{display:block;animation:rise .9s}
-.happy h4{font-size:1.7rem;color:var(--deep);margin-bottom:10px}
-.happy p{margin-bottom:12px;font-size:1.08rem;white-space:pre-line}
-.happy .sign{color:var(--deep);margin-top:6px;margin-bottom:0}
-
 /* question */
 .q-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;min-height:80px;margin-top:20px;position:relative;width:100%}
 .btn{border:0;cursor:pointer;font-family:inherit;font-size:1.15rem;padding:14px 34px;border-radius:999px;transition:.25s}
@@ -115,8 +104,13 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
 @keyframes glow{50%{opacity:.35;transform:scale(.92)}}
 .xmas-chip{display:inline-block;margin:0 auto 22px;padding:6px 20px;border-radius:999px;color:#fff;font-size:1rem;
   background:linear-gradient(135deg,var(--deep),var(--pine));box-shadow:0 10px 24px rgba(179,32,47,.3);border:1px solid var(--gold)}
-.gift{filter:drop-shadow(0 10px 18px rgba(31,107,69,.4))}
-.letter,.happy{border-color:var(--gold)}
+.letter{border-color:var(--gold)}
+.xmas-card{position:relative;max-width:520px;width:100%;background:#fffdf9;border-radius:22px;padding:34px 26px 26px;text-align:right;
+  box-shadow:0 18px 50px rgba(31,107,69,.2);border:1.5px solid var(--gold)}
+.xmas-card .tree{display:block;text-align:center;font-size:4.2rem;line-height:1;margin-bottom:10px;animation:beat 2s infinite}
+.xmas-card h4{font-size:1.8rem;color:var(--deep);margin-bottom:12px;text-align:center}
+.xmas-card p{margin-bottom:12px;font-size:1.08rem}
+.xmas-card .sign{color:var(--pine);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -133,15 +127,15 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
   <div class="scroll-hint">↓ كملي ↓</div>
 </section>
 
-<section id="special">
-  <span class="date-chip reveal" id="specialDate"></span>
-  <h2 class="sec title-font reveal" id="specialTitle">النهارده يوم مميز 🎉</h2>
-  <button class="gift reveal" id="gift" type="button" aria-label="افتحي الهدية">🎁</button>
-  <p class="gift-hint reveal" id="giftHint">اضغطي على الهدية يا يارا</p>
-  <div class="happy" id="happy" aria-live="polite">
-    <h4 class="title-font">يا يارا..</h4>
-    <p id="happyText"></p>
-    <p class="sign">— حبيبك ❤️</p>
+<section id="xmas">
+  <h2 class="sec title-font reveal">رسالة كريسماس 🎁</h2>
+  <div class="xmas-card reveal">
+    <span class="tree">🎄</span>
+    <h4 class="title-font">كريسماس سعيد يا يارا</h4>
+    <p>حبيت في الأيام الحلوة دي أقولك إن وجودك في آخر السنة كان أحلى حاجة حصلتلي فيها، حتى لو عرفتك من قريب.</p>
+    <p>أتمنالك سنة جديدة مليانة فرح وراحة بال، وكل حاجة نفسك فيها تتحقق، وضحكتك دي تفضل منوّرة أي مكان.</p>
+    <p>وأتمنى أكون جزء حلو من سنتك الجاية، وكل ما أشوف النور والزينة أفتكر إنك أحلى هدية جتلي قبل ما السنة تخلص.</p>
+    <p class="sign">كريسماس سعيد.. وسنة جديدة أحلى بيكي ✨<br>— اللي قلبه اتعلق بيكي ❤️</p>
   </div>
 </section>
 
@@ -149,9 +143,6 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 10px 50px;colo
   <h2 class="sec title-font reveal">حكايتنا</h2>
   <div class="timeline">
     <div class="tl-item reveal"><b>1 ديسمبر، الساعة 11</b><span>اللحظة اللي عرفتك فيها.. وحسيت إن في حاجة حلوة بدأت.</span></div>
-    <div class="tl-item reveal"><b>أول كلمتين بينا</b><span>حسيت براحة غريبة، كأني أعرفك من زمان.</span></div>
-    <div class="tl-item reveal"><b>بعدها بساعات</b><span>لقيت نفسي بفكر فيكي من غير ما أحاول.</span></div>
-    <div class="tl-item reveal"><b>ودلوقتي</b><span>نفسي الحكاية دي تكمل، وتبقى أحلى حكاية في أيامي.</span></div>
   </div>
 </section>
 
@@ -254,37 +245,6 @@ env.onclick = () => {
     el.textContent = LETTER.slice(0, ++i);
     if(i < LETTER.length) setTimeout(type, 38);
   }, 1100);
-};
-
-// special-day happy message
-const HAPPY = `النهارده يوم حلو، وعارفة ليه؟ علشان إنتي فيه 🥰
-
-بصراحة من ساعة ما دخلتي حياتي وأنا بقيت بضحك من غير سبب، وبفتكرك في أي حاجة حلوة بشوفها، حتى لو حاجة بسيطة أوي.
-
-إنتي عارفة إيه أحلى حاجة فيكي؟ إنك بتخلي أي يوم تقيل يبقى أخف، وأي كلمة منك بتفرّحني. ضحكتك دي بقت أحلى صوت أسمعه، وبقيت بستنى رسالتك أكتر ما بستنى أي حاجة تانية.
-
-أنا مش بقول كتير، بس إنتي فعلًا حاجة كبيرة في حياتي، ووجودك جنبي بيطمّني ويخليني أحب نفسي أكتر وأحاول أبقى أحسن علشانك.
-
-ربنا يخليكي ليا يا قمر، ويحفظك ويفرّح قلبك زي ما بتفرّحي قلبي، ويجمعنا على كل خير.
-
-وعد مني أفضل جنبك في الحلو والوحش، وأضحّكك لما تزعلي، وأسمعك لما تحبي تتكلمي، وأخلّي كل يوم بينا أحلى من اللي قبله.
-
-بحبك أوي يا يارا.. وهفضل أحبك ❤️`;
-const specialDate = document.getElementById('specialDate');
-specialDate.textContent = new Date().toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
-const gift = document.getElementById('gift'), happy = document.getElementById('happy');
-let giftOpen = false;
-gift.onclick = () => {
-  if(giftOpen) return; giftOpen = true;
-  gift.textContent = '🎉'; gift.style.animation = 'none';
-  document.getElementById('giftHint').style.display = 'none';
-  chime(); burst();
-  happy.classList.add('show');
-  const el = document.getElementById('happyText'); let i = 0;
-  (function type(){
-    el.textContent = HAPPY.slice(0, ++i);
-    if(i < HAPPY.length) setTimeout(type, 18);
-  })();
 };
 
 // the "no" button runs away
