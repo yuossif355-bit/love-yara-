@@ -125,6 +125,14 @@ h2.sec{color:#fff0e6;text-shadow:0 2px 14px rgba(0,0,0,.3)}
 .face{box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .letter,.xmas-card{box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .xmas-chip{background:linear-gradient(135deg,#1f6b45,#134d31);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+/* love button */
+.love-wrap{max-width:560px;width:100%}
+.love-btn{border:0;cursor:pointer;font-family:inherit;font-size:1.4rem;padding:16px 40px;border-radius:999px;
+  background:linear-gradient(135deg,#ffd36b,#e0a53a);color:#7a0f1b;box-shadow:0 12px 30px rgba(0,0,0,.35);animation:beat 1.6s infinite}
+.love-btn:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.love-msg{display:none;margin-top:26px;background:#fffdf9;color:var(--plum);border:1.5px solid var(--gold);border-radius:22px;
+  padding:28px 24px;text-align:right;box-shadow:0 18px 50px rgba(0,0,0,.35);font-size:1.08rem;line-height:2.1;white-space:pre-line}
+.love-msg.show{display:block;animation:rise .9s}
 </style>
 </head>
 <body>
@@ -199,6 +207,14 @@ h2.sec{color:#fff0e6;text-shadow:0 2px 14px rgba(0,0,0,.3)}
   <div class="final" id="final"><span class="big">🥰</span>كنت متأكد إن قلبك كبير زيك!<br>وعد مني أكون دايمًا عند حسن ظنك،<br>وأخلّي كل يوم معايا يستاهل.</div>
 </section>
 
+<section id="love">
+  <h2 class="sec title-font reveal">في حاجة ليكي..</h2>
+  <div class="love-wrap reveal">
+    <button class="love-btn" id="loveBtn" type="button">بحبك يارا ❤️</button>
+    <div class="love-msg" id="loveMsg" aria-live="polite"></div>
+  </div>
+</section>
+
 <footer>اتعمل من القلب علشان يارا ❤️</footer>
 
 <script>
@@ -259,6 +275,38 @@ env.onclick = () => {
     el.textContent = LETTER.slice(0, ++i);
     if(i < LETTER.length) setTimeout(type, 38);
   }, 1100);
+};
+
+const LOVE = `أحلى أيامي بقت إنتي، وأجمل أوقاتي بقت معاكي ❤️🥹 حبيتك من كل قلبي
+وعشقت وجودك في حياتي 💍❤️ يا قمر يا منورة ليلي، يا أجمل نجمة في سمايا 🌙✨
+إنتي النجمة اللي خطفت قلبي من بين كل النجوم 🌟💗 من يوم ما عرفتك
+وأنا شايف الدنيا بعين تانية 🥰🌍
+وجودك جنبي خلّى للحياة طعم مختلف ❤️ إنتي الفرحة اللي كنت مستنيها
+من غير ما أعرف 🥹🌹 كل يوم بحبك أكتر من اليوم اللي قبله 💞
+إنتي أجمل حكاية كتبها القدر لقلبي 📖❤️ يا أجمل من سكن القلب واستوطن الروح 💗
+ضحكتك عندي بالدنيا وما فيها 😍🌸 وعيونك حكاية جميلة
+مش بشبع من جمالها 👀❤️ إنتي نور أيامي وأجمل أحلامي 🌙💍
+بحبك حب ملوش وصف ولا نهاية ❤️‍🔥 نفسي أفضل أشوفك مبسوطة طول العمر 🥹💕
+إنتي اللي وجودها بيخلّي كل حاجة تهون 🫂❤️
+يا أجمل نصيب نفسي ربنا يديمه ليا 🤲🏻💍 قلبي اختارك من وسط العالم كله ❤️
+ومبقاش شايف للجمال معنى غير في وجودك 😍 إنتي مش مجرد حبيبة
+إنتي حياة جوا الحياة 💗 كل كلمة حلوة في الدنيا قليلة عليكي 🌹
+بحب تفاصيلك اللي محدش بياخد باله منها 🥹 وبعشق حنيتك
+وطريقتك وضحكتك الجميلة 😘 إنتي أجمل صدفة وأحلى قدر ❤️✨
+يا قمري اللي بينور عتمة أيامي 🌙 يا وردة عمري اللي عمرها ما تذبل 🌹
+نفسي أكون سبب في كل ضحكة تطلع من قلبك 🥰 وأكون دايمًا الشخص
+اللي ترتاحي معاه ❤️ إنتي غالية عندي أكتر ما تتخيلي 💎
+ومكانك في قلبي محدش يقدر يقرب منه 🔐 كل لحظة معاكي
+ذكرى نفسي تعيش للأبد 📸💕 أنا مش محتاج من الدنيا غير راحة قلبك ❤️
+ربنا يخليكي ليا ويحفظ ضحكتك الحلوة 🤲🏻🥹
+إنتي أجمل حاجة حصلتلي من غير ترتيب 🌸`;
+document.getElementById('loveBtn').onclick = e => {
+  const m = document.getElementById('loveMsg');
+  if(m.classList.contains('show')) return;
+  e.currentTarget.style.animation = 'none';
+  m.textContent = LOVE; m.classList.add('show');
+  chime(); burst();
+  setTimeout(() => m.scrollIntoView({behavior:'smooth', block:'center'}), 150);
 };
 
 // the "no" button runs away
