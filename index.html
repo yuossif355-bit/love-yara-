@@ -127,8 +127,12 @@ h2.sec{color:#fff0e6;text-shadow:0 2px 14px rgba(0,0,0,.3)}
 .xmas-chip{background:linear-gradient(135deg,#1f6b45,#134d31);box-shadow:0 10px 24px rgba(0,0,0,.3)}
 /* love button */
 .love-wrap{max-width:560px;width:100%}
-.love-btn{border:0;cursor:pointer;font-family:inherit;font-size:1.4rem;padding:16px 40px;border-radius:999px;
-  background:linear-gradient(135deg,#ffd36b,#e0a53a);color:#7a0f1b;box-shadow:0 12px 30px rgba(0,0,0,.35);animation:beat 1.6s infinite}
+.love-btn{position:relative;border:0;cursor:pointer;font-family:inherit;font-size:1.5rem;padding:18px 46px;border-radius:999px;
+  background:linear-gradient(135deg,#ffe08a,#e0a53a);color:#7a0f1b;font-weight:700;border:3px solid #fff;
+  box-shadow:0 0 0 0 rgba(255,224,138,.8),0 12px 30px rgba(0,0,0,.4);animation:beat 1.6s infinite,ring 1.8s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,224,138,.85),0 12px 30px rgba(0,0,0,.4)}70%,100%{box-shadow:0 0 0 26px rgba(255,224,138,0),0 12px 30px rgba(0,0,0,.4)}}
+.love-cue{color:#ffe08a;font-size:1.25rem;margin-bottom:10px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.love-cue span{display:block;font-size:2.2rem;line-height:1.2;animation:bob 1s infinite}
 .love-btn:focus-visible{outline:3px solid #fff;outline-offset:6px}
 .love-msg{display:none;margin-top:26px;background:#fffdf9;color:var(--plum);border:1.5px solid var(--gold);border-radius:22px;
   padding:28px 24px;text-align:right;box-shadow:0 18px 50px rgba(0,0,0,.35);font-size:1.08rem;line-height:2.1;white-space:pre-line}
@@ -165,6 +169,15 @@ h2.sec{color:#fff0e6;text-shadow:0 2px 14px rgba(0,0,0,.3)}
   <h2 class="sec title-font reveal">حكايتنا</h2>
   <div class="timeline">
     <div class="tl-item reveal"><b>1 ديسمبر، الساعة 11</b><span>اللحظة اللي عرفتك فيها.. وحسيت إن في حاجة حلوة بدأت.</span></div>
+  </div>
+</section>
+
+<section id="love">
+  <h2 class="sec title-font reveal">في حاجة ليكي..</h2>
+  <div class="love-wrap reveal">
+    <div class="love-cue" id="loveCue" aria-hidden="true">اضغطي هنا يا يارا<span>👇</span></div>
+    <button class="love-btn" id="loveBtn" type="button">بحبك يارا ❤️</button>
+    <div class="love-msg" id="loveMsg" aria-live="polite"></div>
   </div>
 </section>
 
@@ -205,14 +218,6 @@ h2.sec{color:#fff0e6;text-shadow:0 2px 14px rgba(0,0,0,.3)}
     <button class="btn no" id="no">لأ</button>
   </div>
   <div class="final" id="final"><span class="big">🥰</span>كنت متأكد إن قلبك كبير زيك!<br>وعد مني أكون دايمًا عند حسن ظنك،<br>وأخلّي كل يوم معايا يستاهل.</div>
-</section>
-
-<section id="love">
-  <h2 class="sec title-font reveal">في حاجة ليكي..</h2>
-  <div class="love-wrap reveal">
-    <button class="love-btn" id="loveBtn" type="button">بحبك يارا ❤️</button>
-    <div class="love-msg" id="loveMsg" aria-live="polite"></div>
-  </div>
 </section>
 
 <footer>اتعمل من القلب علشان يارا ❤️</footer>
@@ -304,6 +309,7 @@ document.getElementById('loveBtn').onclick = e => {
   const m = document.getElementById('loveMsg');
   if(m.classList.contains('show')) return;
   e.currentTarget.style.animation = 'none';
+  document.getElementById('loveCue').style.display = 'none';
   m.textContent = LOVE; m.classList.add('show');
   chime(); burst();
   setTimeout(() => m.scrollIntoView({behavior:'smooth', block:'center'}), 150);
